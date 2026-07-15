@@ -1,4 +1,61 @@
-﻿interface Ioutput
+//ex1
+int[] arr1 = { 5, 7, 14, 20, 26 };
+ARRAY array1 = new ARRAY(arr1);
+array1.Show();
+array1.Show("Test message");
+Console.WriteLine();
+//ex2
+int[] arr2 = { 5, 7, 14, 20, 26 };
+ARRAY array2 = new ARRAY(arr2);
+array2.Show();
+Console.WriteLine("Max: " + array2.Max());
+Console.WriteLine("Min: " + array2.Min());
+Console.WriteLine("Average: " + array2.Average());
+Console.WriteLine("Search 7: " + array2.Search(7));
+Console.WriteLine("Search 67: " + array2.Search(67));
+Console.WriteLine();
+//ex3
+int[] numbers = { 7, 2, 9, 4, 1, 6 };
+ARRAY array = new ARRAY(numbers);
+array.Show("Original array:");
+Console.WriteLine();
+array.SortAsc();
+array.Show("Sorted ascending:");
+Console.WriteLine();
+array.SortDesc();
+array.Show("Sorted descending:");
+Console.WriteLine();
+array.SortByParam(true);
+array.Show("SortByParam(true):");
+Console.WriteLine();
+array.SortByParam(false);
+array.Show("SortByParam(false):");
+Console.WriteLine();
+//ex4
+Circle circle = new Circle(5);
+Rectangle rectangle = new Rectangle(4, 6);
+Triangle triangle = new Triangle(3, 4, 5);
+Console.WriteLine("Circle");
+Console.WriteLine("Area: " + circle.CalculateArea());
+Console.WriteLine("Perimeter: " + circle.CalculatePerimeter());
+Console.WriteLine("Rectangle");
+Console.WriteLine("Area: " + rectangle.CalculateArea());
+Console.WriteLine("Perimeter: " + rectangle.CalculatePerimeter());
+Console.WriteLine("Triangle");
+Console.WriteLine("Area: " + triangle.CalculateArea());
+Console.WriteLine("Perimeter: " + triangle.CalculatePerimeter());
+Console.WriteLine();
+//ex5
+Car car = new Car();
+car.StartEngine();
+car.Drive();
+car.StopEngine();
+Console.WriteLine();
+Motorcycle motorcycle = new Motorcycle();
+motorcycle.StartEngine();
+motorcycle.Drive();
+motorcycle.StopEngine();
+interface Ioutput
 {
     void Show();
     void Show(string info);
@@ -25,16 +82,9 @@
 //        Console.WriteLine(info);
 //    }
 //}
-//class Program
-//{
-//    static void Main()
-//    {
-//        int[] numbers = { 5, 7, 14, 20, 26 };
-//        ARRAY array = new ARRAY(numbers);
-//        array.Show();
-//        array.Show("Test message");
-//    }
-//}
+
+
+
 interface Imath
 {
     int Max();
@@ -113,21 +163,7 @@ interface Imath
 //        return false;
 //    }
 //}
-//class Program
-//{
-//    static void Main()
-//    {
-//        int[] numbers = { 5, 7, 14, 20, 26 };
-//        ARRAY array = new ARRAY(numbers);
-//        array.Show();
-//        Console.WriteLine("Max: " + array.Max());
-//        Console.WriteLine("Min: " + array.Min());
-//        Console.WriteLine("Average: " + array.Average());
-//        Console.WriteLine("Search 7: " + array.Search(7));
-//        Console.WriteLine("Search 67: " + array.Search(67));
-//        Console.ReadKey();
-//    }
-//}
+
 interface Isort
 {
     void SortAsc();
@@ -246,27 +282,8 @@ class ARRAY : Ioutput, Imath, Isort
         }
     }
 }
-//class Program
-//{
-//    static void Main()
-//    {
-//        int[] numbers = { 7, 2, 9, 4, 1, 6 };
-//        ARRAY array = new ARRAY(numbers);
-//        array.Show("Original array:");
-//        Console.WriteLine();
-//        array.SortAsc();
-//        array.Show("Sorted ascending:");
-//        Console.WriteLine();
-//        array.SortDesc();
-//        array.Show("Sorted descending:");
-//        Console.WriteLine();
-//        array.SortByParam(true);
-//        array.Show("SortByParam(true):");
-//        Console.WriteLine();
-//        array.SortByParam(false);
-//        array.Show("SortByParam(false):");
-//    }
-//}
+
+
 interface Ishape
 {
     double CalculateArea();
@@ -327,27 +344,8 @@ class Triangle : Ishape
         return A + B + C;
     }
 }
-//class Program
-//{
-//    static void Main()
-//    {
-//        Circle circle = new Circle(5);
-//        Rectangle rectangle = new Rectangle(4, 6);
-//        Triangle triangle = new Triangle(3, 4, 5);
 
-//        Console.WriteLine("Circle");
-//        Console.WriteLine("Area: " + circle.CalculateArea());
-//        Console.WriteLine("Perimeter: " + circle.CalculatePerimeter());
 
-//        Console.WriteLine("Rectangle");
-//        Console.WriteLine("Area: " + rectangle.CalculateArea());
-//        Console.WriteLine("Perimeter: " + rectangle.CalculatePerimeter());
-
-//        Console.WriteLine("Triangle");
-//        Console.WriteLine("Area: " + triangle.CalculateArea());
-//        Console.WriteLine("Perimeter: " + triangle.CalculatePerimeter());
-//    }
-//}
 interface Idrivable
 {
     void StartEngine();
@@ -382,23 +380,5 @@ class Motorcycle : Idrivable
     public void Drive()
     {
         Console.WriteLine("Motorcycle is driving.");
-    }
-}
-class Program
-{
-    static void Main()
-    {
-        Idrivable[] transport =
-        {
-            new Car(),
-            new Motorcycle()
-        };
-
-        foreach (var item in transport)
-        {
-            item.StartEngine();
-            item.Drive();
-            item.StopEngine();
-        }
     }
 }
